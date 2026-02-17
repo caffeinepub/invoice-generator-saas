@@ -1,0 +1,230 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Free Invoice Generator with PDF Download and Local History (Frontend-only)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a modern, mobile-responsive dashboard landing screen with white/blue theme and prominent “Create Invoice” CTA (no login/paywall UI).",
+      "acceptanceCriteria": [
+        "App has a dashboard/landing view with a clearly visible primary CTA to create an invoice.",
+        "Layout is responsive for mobile and desktop and uses a consistent white/blue visual system.",
+        "No login/subscription/paywall UI is present anywhere."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create/define the global white-and-blue visual system (CSS variables + Tailwind base styling), ensuring a clean, modern, mobile-first layout foundation and consistent typography. (If this file already exists in the template, merge changes instead of replacing.)"
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Remove the InternetIdentityProvider wrapper and any authentication-related initialization from the render tree to ensure no login/auth flows are introduced (REQ-1/REQ-7). Keep app boot fast and minimal."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the top-level app shell that renders the Dashboard view by default and provides in-app navigation to the invoice creation flow without adding login/paywall UI. Use shadcn-ui components (e.g., Button, Card) for the dashboard CTA and layout polish; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/dashboard/DashboardPage.tsx",
+          "operation": "create",
+          "description": "Implement the dashboard landing screen with a large primary “Create Invoice” button, and an invoice history section placeholder wired to local history. Use shadcn-ui (Button, Card) to deliver a modern responsive layout; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement invoice creation workflow capturing company/client details, logo upload, auto invoice number, dates, currency selector, and editable multi-line items.",
+      "acceptanceCriteria": [
+        "User can add/edit company and client fields and upload a company logo.",
+        "Invoice number is auto-generated for new invoices (no manual entry required by default).",
+        "User can add/remove multiple line items and edit name/quantity/price for each.",
+        "User can choose currency between INR and USD and the choice is reflected in displayed amounts."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/invoice/types.ts",
+          "operation": "create",
+          "description": "Define frontend-only TypeScript types for Invoice, CompanyDetails, ClientDetails, LineItem, Currency, and persisted-history records used throughout the UI (no backend dependency)."
+        },
+        {
+          "path": "frontend/src/features/invoice/utils/invoiceNumber.ts",
+          "operation": "create",
+          "description": "Implement a deterministic client-side invoice number generator (e.g., based on timestamp + local increment persisted in localStorage) used when creating or duplicating invoices."
+        },
+        {
+          "path": "frontend/src/features/invoice/components/InvoiceEditorPage.tsx",
+          "operation": "create",
+          "description": "Create the invoice editor page/container that orchestrates form state for company/client/invoice metadata/line items and drives navigation to preview and saving to history. Use shadcn-ui layout primitives (Card, Separator) for clean sectioning; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/invoice/components/InvoiceForm.tsx",
+          "operation": "create",
+          "description": "Build the invoice form UI capturing company details (including logo upload), client details, invoice number (auto-filled), invoice/due dates, currency selector (INR/USD), and a dynamic line-items editor (add/remove/edit). Use shadcn-ui form inputs (Input, Textarea, Select, Button) for consistent UX; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/invoice/components/LogoUploader.tsx",
+          "operation": "create",
+          "description": "Implement client-side logo upload that stores a previewable image as a Data URL in invoice state (no server upload). Use shadcn-ui Button/Input styling patterns for accessible upload controls; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the dashboard → invoice editor navigation and ensure invoice editor is reachable from the primary CTA and from history actions (view/duplicate). Avoid adding new top-level routes if unnecessary; keep navigation internal and minimal."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Compute and display real-time invoice totals: subtotal, editable tax %, tax amount, and final total with selected currency.",
+      "acceptanceCriteria": [
+        "Subtotal updates immediately when line items change.",
+        "Tax % is user-editable and total updates immediately when tax % changes.",
+        "Total = subtotal + tax amount and is shown with the selected currency."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/invoice/utils/calculations.ts",
+          "operation": "create",
+          "description": "Add pure calculation helpers for subtotal, tax amount, and total; include basic rounding/formatting helpers compatible with INR/USD display."
+        },
+        {
+          "path": "frontend/src/features/invoice/components/TotalsPanel.tsx",
+          "operation": "create",
+          "description": "Create a totals UI panel that shows subtotal, editable tax %, computed tax amount, and total. Ensure values update reactively as form state changes. Use shadcn-ui Input and Card styling for clarity; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/invoice/components/InvoiceForm.tsx",
+          "operation": "modify",
+          "description": "Integrate the TotalsPanel and calculation helpers into the form so totals update in real time when line items, currency, or tax % change."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Provide an invoice preview screen/modal/page that matches the final PDF layout and includes all invoice fields, line items, and totals.",
+      "acceptanceCriteria": [
+        "User can open a preview that matches what will be exported to PDF.",
+        "Preview includes all entered fields and correctly formatted totals and currency."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/invoice/components/InvoicePreviewPage.tsx",
+          "operation": "create",
+          "description": "Implement a preview screen that renders the final invoice layout (logo, company/client details, dates, invoice number, line items, totals) and provides actions for PDF download and saving. Use shadcn-ui Button for actions and Card for framing; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/invoice/components/InvoiceDocument.tsx",
+          "operation": "create",
+          "description": "Create a dedicated, print-ready invoice document component used by both the preview UI and the PDF generation (single source of truth for layout). Ensure layout is responsive on screen and stable for PDF capture. Use shadcn-ui Table (or styled HTML table consistent with shadcn design) for line items; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/invoice/components/InvoiceEditorPage.tsx",
+          "operation": "modify",
+          "description": "Wire “Preview” action to open/navigate to the preview screen with the current in-memory invoice draft."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire navigation from invoice editor → preview and from preview → back to edit/dashboard, keeping the flow minimal and without introducing authentication."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Generate and download a print-ready PDF entirely on the client (no email sending) that matches the preview and includes logo, metadata, line items, and totals.",
+      "acceptanceCriteria": [
+        "User can download a PDF of the currently previewed invoice.",
+        "PDF includes company logo (if provided), invoice metadata, line items, and totals.",
+        "No UI or backend endpoint attempts to send email from the app."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/package.json",
+          "operation": "modify",
+          "description": "Add/confirm client-side PDF generation dependencies (e.g., jspdf + html2canvas or equivalent) to enable in-browser PDF downloads without any server involvement."
+        },
+        {
+          "path": "frontend/src/features/invoice/utils/pdf.ts",
+          "operation": "create",
+          "description": "Implement client-side PDF generation that exports the rendered InvoiceDocument from the preview to a downloadable PDF with reasonable print-ready formatting (margins, page breaks for many items). Ensure no email-sending logic exists."
+        },
+        {
+          "path": "frontend/src/features/invoice/components/InvoicePreviewPage.tsx",
+          "operation": "modify",
+          "description": "Add a “Download PDF” action that triggers the client-side PDF generator for the currently previewed invoice. Use shadcn-ui Button for the action; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Persist invoice history locally (no login) and show it on the dashboard with actions to view/preview, duplicate (new invoice number), and delete.",
+      "acceptanceCriteria": [
+        "After creating an invoice, it can be saved and later appears in an invoice list on the dashboard.",
+        "User can open an existing invoice to preview/download again.",
+        "User can duplicate an invoice to create a new one with a new auto-generated invoice number.",
+        "User can delete an invoice from local history."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/history/storage.ts",
+          "operation": "create",
+          "description": "Implement localStorage persistence for invoice history (list/save/load/delete) with basic data migrations/guards for malformed stored data."
+        },
+        {
+          "path": "frontend/src/features/history/useInvoiceHistory.ts",
+          "operation": "create",
+          "description": "Create a React hook that wraps local history operations (load list, save invoice, delete, duplicate) and keeps UI state in sync without network calls."
+        },
+        {
+          "path": "frontend/src/features/dashboard/InvoiceHistoryList.tsx",
+          "operation": "create",
+          "description": "Render invoice history list on the dashboard with actions: View/Preview, Duplicate, Delete. Use shadcn-ui Table (or Card list) + Button + Dialog/AlertDialog for delete confirmation; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/dashboard/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Wire the dashboard to load and display local invoice history via useInvoiceHistory, and connect list actions to open preview, start duplication flow, and delete entries."
+        },
+        {
+          "path": "frontend/src/features/invoice/components/InvoicePreviewPage.tsx",
+          "operation": "modify",
+          "description": "Add “Save to History” (or implicit save on download if preferred) to persist the current invoice locally; ensure re-opening from history renders identically and supports downloading again. Use shadcn-ui Button for save; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/invoice/components/InvoiceEditorPage.tsx",
+          "operation": "modify",
+          "description": "Support initializing the editor from: (a) a blank new invoice (auto-generated number), (b) a duplicated invoice (copied fields but new auto-generated number), and (c) an existing invoice loaded for re-previewing/downloading."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Keep the app fast/minimal, avoid unnecessary network calls, ensure offline-friendly behavior after initial load, and keep all UI copy in English (no authentication).",
+      "acceptanceCriteria": [
+        "All core features work without authentication.",
+        "App remains usable when offline after initial load (as much as the browser allows for a SPA) and does not depend on backend calls for invoice creation/storage.",
+        "All visible UI text is English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Ensure app initialization remains minimal and does not require any auth/bootstrap network calls for invoice creation, preview, PDF, or history (local-only)."
+        },
+        {
+          "path": "frontend/src/backend.d.ts",
+          "operation": "modify",
+          "description": "Add a short comment noting that backend capabilities are intentionally unused for invoice creation/history in this app to preserve offline/local-only behavior (types remain unchanged)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Audit/ensure all user-facing strings in the dashboard/editor/preview/history flows are English-only and that no login/subscription/paywall UI is rendered anywhere."
+        }
+      ]
+    }
+  ]
+}

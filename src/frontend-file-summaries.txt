@@ -1,0 +1,22 @@
+{
+  "frontend/src/index.css": "Global styles with professional white/blue OKLCH color system for light and dark modes, optimized for invoice generation UI.",
+  "frontend/src/App.tsx": "Main application component managing view state (dashboard/editor/preview) and navigation between invoice creation, editing, and preview flows without authentication.",
+  "frontend/src/main.tsx": "Application entry point with React Query provider, removed Internet Identity provider to keep app authentication-free.",
+  "frontend/src/features/invoice/types.ts": "TypeScript type definitions for Invoice, CompanyDetails, ClientDetails, LineItem, Currency, and InvoiceTotals used throughout the application.",
+  "frontend/src/features/invoice/utils/invoiceNumber.ts": "Client-side invoice number generator using timestamp and localStorage counter to create unique sequential invoice numbers.",
+  "frontend/src/features/invoice/utils/calculations.ts": "Pure calculation functions for invoice subtotal, tax amount, total, and currency formatting for INR and USD.",
+  "frontend/src/features/invoice/utils/pdf.ts": "Browser-native PDF generation using window.print() API with print-optimized CSS styles, eliminating external dependencies while providing PDF export functionality.",
+  "frontend/src/features/invoice/components/InvoiceEditorPage.tsx": "Invoice editor page managing form state for company/client details, line items, dates, and currency with preview navigation.",
+  "frontend/src/features/invoice/components/InvoiceForm.tsx": "Comprehensive invoice form component with sections for company details, client details, invoice metadata, line items, and totals.",
+  "frontend/src/features/invoice/components/LogoUploader.tsx": "Drag-and-drop logo uploader component converting images to Data URLs for client-side storage and preview.",
+  "frontend/src/features/invoice/components/LineItemsEditor.tsx": "Dynamic line items table editor allowing users to add, edit, and remove invoice items with quantity and price.",
+  "frontend/src/features/invoice/components/TotalsPanel.tsx": "Invoice totals display panel showing subtotal, editable tax percentage, tax amount, and final total with real-time calculations.",
+  "frontend/src/features/invoice/components/InvoicePreviewPage.tsx": "Invoice preview page with browser print dialog integration for PDF generation, save-to-history functionality, and user guidance alert for the print/save workflow.",
+  "frontend/src/features/invoice/components/InvoiceDocument.tsx": "Print-ready invoice document component rendering company/client details, line items, and totals in professional layout for PDF export.",
+  "frontend/src/features/history/storage.ts": "LocalStorage persistence layer for invoice history with functions to get, save, and delete invoices.",
+  "frontend/src/features/history/useInvoiceHistory.ts": "React hook managing invoice history state with load, delete, and refresh operations from localStorage.",
+  "frontend/src/features/dashboard/DashboardPage.tsx": "Dashboard landing page with hero section, feature cards, create invoice CTA, and invoice history list with footer attribution.",
+  "frontend/src/features/dashboard/InvoiceHistoryList.tsx": "Invoice history list component displaying saved invoices with view, duplicate, and delete actions using AlertDialog for confirmations.",
+  "frontend/package.json": "Package configuration with jspdf and html2canvas dependencies added for client-side PDF generation.",
+  "frontend/tailwind.config.js": "Tailwind configuration with extended color system matching the professional white/blue theme."
+}

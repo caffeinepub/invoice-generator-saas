@@ -1,0 +1,151 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-modern-mobile-responsive-invoice-generator-ui-with-a-clean-white-and-blue-theme-and-a-simple-dashboard-landing-screen-that-prominently-features-a-large-create-invoice-button",
+      "featureTitle": "Create a modern, mobile-responsive Invoice Generator UI with a clean white-and-blue theme and a simple dashboard landing screen that prominently features a large “Create Invoice” button.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/dashboard/DashboardPage.tsx",
+        "frontend/src/index.css",
+        "frontend/src/main.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-invoice-creation-workflow-that-captures-company-details-name-logo-upload-address-email-phone-client-details-name-address-email-invoice-number-auto-generated-invoice-date-due-date-currency-selector-inr-usd-and-multiple-line-items-item-name-quantity-price",
+      "featureTitle": "Implement an invoice creation workflow that captures: company details (name, logo upload, address, email, phone), client details (name, address, email), invoice number (auto-generated), invoice date, due date, currency selector (INR, USD), and multiple line items (item name, quantity, price).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/invoice/components/InvoiceEditorPage.tsx",
+        "frontend/src/features/invoice/components/InvoiceForm.tsx",
+        "frontend/src/features/invoice/components/LogoUploader.tsx",
+        "frontend/src/features/invoice/types.ts",
+        "frontend/src/features/invoice/utils/invoiceNumber.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-calculate-and-display-invoice-totals-in-real-time-subtotal-from-line-items-configurable-tax-percentage-computed-tax-amount-and-final-total",
+      "featureTitle": "Calculate and display invoice totals in real time: subtotal from line items, configurable tax percentage, computed tax amount, and final total.",
+      "files": [
+        "frontend/src/features/invoice/components/InvoiceForm.tsx",
+        "frontend/src/features/invoice/components/TotalsPanel.tsx",
+        "frontend/src/features/invoice/utils/calculations.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-provide-an-invoice-preview-screen-or-modal-page-that-shows-the-final-invoice-layout-before-download-including-company-logo-company-client-details-dates-invoice-number-line-items-and-totals",
+      "featureTitle": "Provide an invoice preview screen (or modal/page) that shows the final invoice layout before download, including company logo, company/client details, dates, invoice number, line items, and totals.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/invoice/components/InvoiceDocument.tsx",
+        "frontend/src/features/invoice/components/InvoiceEditorPage.tsx",
+        "frontend/src/features/invoice/components/InvoicePreviewPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-enable-generating-and-downloading-the-invoice-as-a-pdf-entirely-on-the-client-no-server-side-email-sending-with-reasonable-print-ready-formatting",
+      "featureTitle": "Enable generating and downloading the invoice as a PDF entirely on the client (no server-side email sending), with reasonable print-ready formatting.",
+      "files": [
+        "frontend/src/features/invoice/components/InvoicePreviewPage.tsx",
+        "frontend/src/features/invoice/utils/pdf.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-local-invoice-history-no-login-save-generated-invoices-locally-in-the-browser-and-show-them-in-the-dashboard-with-basic-actions-view-preview-duplicate-delete",
+      "featureTitle": "Implement a local invoice history (no login): save generated invoices locally in the browser and show them in the dashboard with basic actions (view/preview, duplicate, delete).",
+      "files": [
+        "frontend/src/features/dashboard/DashboardPage.tsx",
+        "frontend/src/features/dashboard/InvoiceHistoryList.tsx",
+        "frontend/src/features/history/storage.ts",
+        "frontend/src/features/history/useInvoiceHistory.ts",
+        "frontend/src/features/invoice/components/InvoiceEditorPage.tsx",
+        "frontend/src/features/invoice/components/InvoicePreviewPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-make-the-app-fast-and-minimal-avoid-unnecessary-network-calls-keep-all-invoice-creation-functional-without-authentication-and-ensure-all-user-facing-copy-is-in-english",
+      "featureTitle": "Make the app fast and minimal: avoid unnecessary network calls, keep all invoice creation functional without authentication, and ensure all user-facing copy is in English.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/main.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

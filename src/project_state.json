@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Professional, free, web-based Invoice Generator SaaS (clean white/blue, mobile responsive) allowing users to create invoices without login/subscription, generate PDFs for manual sharing (no in-app email sending).",
+  "architectural_notes": [
+    "In-app email sending is not included/available; users will download the PDF and send it manually via their own email/WhatsApp/etc.",
+    "No login/subscription/payments; invoices may be stored locally (e.g., browser localStorage) or via a simple database if needed."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-modern-mobile-responsive-invoice-generator-ui-with-a-clean-white-and-blue-theme-and-a-simple-dashboard-landing-screen-that-prominently-features-a-large-create-invoice-button",
+      "title": "Create a modern, mobile-responsive Invoice Generator UI with a clean white-and-blue theme and a simple dashboard landing screen that prominently features a large “Create Invoice” button.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-invoice-creation-workflow-that-captures-company-details-name-logo-upload-address-email-phone-client-details-name-address-email-invoice-number-auto-generated-invoice-date-due-date-currency-selector-inr-usd-and-multiple-line-items-item-name-quantity-price",
+      "title": "Implement an invoice creation workflow that captures: company details (name, logo upload, address, email, phone), client details (name, address, email), invoice number (auto-generated), invoice date, due date, currency selector (INR, USD), and multiple line items (item name, quantity, price).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-calculate-and-display-invoice-totals-in-real-time-subtotal-from-line-items-configurable-tax-percentage-computed-tax-amount-and-final-total",
+      "title": "Calculate and display invoice totals in real time: subtotal from line items, configurable tax percentage, computed tax amount, and final total.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-an-invoice-preview-screen-or-modal-page-that-shows-the-final-invoice-layout-before-download-including-company-logo-company-client-details-dates-invoice-number-line-items-and-totals",
+      "title": "Provide an invoice preview screen (or modal/page) that shows the final invoice layout before download, including company logo, company/client details, dates, invoice number, line items, and totals.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-enable-generating-and-downloading-the-invoice-as-a-pdf-entirely-on-the-client-no-server-side-email-sending-with-reasonable-print-ready-formatting",
+      "title": "Enable generating and downloading the invoice as a PDF entirely on the client (no server-side email sending), with reasonable print-ready formatting.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-local-invoice-history-no-login-save-generated-invoices-locally-in-the-browser-and-show-them-in-the-dashboard-with-basic-actions-view-preview-duplicate-delete",
+      "title": "Implement a local invoice history (no login): save generated invoices locally in the browser and show them in the dashboard with basic actions (view/preview, duplicate, delete).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-the-app-fast-and-minimal-avoid-unnecessary-network-calls-keep-all-invoice-creation-functional-without-authentication-and-ensure-all-user-facing-copy-is-in-english",
+      "title": "Make the app fast and minimal: avoid unnecessary network calls, keep all invoice creation functional without authentication, and ensure all user-facing copy is in English.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build responsive white/blue modern UI with simple dashboard and prominent “Create Invoice” entry point",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Invoice creation form: company details (name, logo, address, email, phone) and client details (name, address, email)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Auto-generate invoice number; capture invoice date and due date",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Line items support (item name, quantity, price) with automatic subtotal, tax %, total calculations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Currency selector supporting INR and USD",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Invoice preview before download",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Generate and download invoice as PDF",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Save and list previous invoices using local storage or a simple database (no login)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Use React or Next.js with fast-loading, minimal design and secure performance (no payment/subscription system)",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Invoice Generator SaaS",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,72 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T11:38:10.063Z",
+  "summary": "Diff implements a client-side invoice generator with dashboard, editor, preview/print-to-PDF flow, real-time totals, and localStorage-backed invoice history. However, it introduces Internet Identity/auth-related hooks (a non-goal) and the PDF generation is implemented via opening the browser print dialog rather than a direct file download. Offline support after initial load is not evidenced.",
+  "missing_requirements": [
+    {
+      "id": "REQ-5",
+      "requirement": "Enable generating and downloading the invoice as a PDF entirely on the client.",
+      "reason": "The implementation opens a new window and triggers the browser print dialog (\"Print / Save as PDF\") rather than generating and downloading a PDF file programmatically; the AC explicitly calls for a PDF download action.",
+      "evidence": [
+        "frontend/src/features/invoice/components/InvoicePreviewPage.tsx",
+        "frontend/src/features/invoice/utils/pdf.ts"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "App remains usable when offline after initial load (as much as the browser allows for a SPA) and does not depend on backend calls for invoice creation/storage.",
+      "reason": "No evidence of offline-enabling measures (e.g., service worker, caching strategy, PWA config) is present in the provided diff summary. While invoice creation/storage appears local, offline capability after initial load is not demonstrated.",
+      "evidence": [
+        "<file-diff> (no service worker / PWA-related files shown)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity authentication support (auth client, identity context, actor creation tied to identity).",
+      "reason": "BuildRequest explicitly lists Internet Identity login/user accounts as a non-goal and REQ-7 requires core features without authentication; the diff adds auth/identity hooks and actor logic unrelated to requested functionality.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Backend Motoko actor file added with empty actor definition.",
+      "reason": "No backend changes were requested; invoice creation/history/PDF are intended to be client-side with no backend dependency. Adding an empty backend actor is not required by the BuildRequest.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/features/dashboard/DashboardPage.tsx",
+    "frontend/src/features/dashboard/InvoiceHistoryList.tsx",
+    "frontend/src/features/history/storage.ts",
+    "frontend/src/features/history/useInvoiceHistory.ts",
+    "frontend/src/features/invoice/components/InvoiceDocument.tsx",
+    "frontend/src/features/invoice/components/InvoiceEditorPage.tsx",
+    "frontend/src/features/invoice/components/InvoiceForm.tsx",
+    "frontend/src/features/invoice/components/InvoicePreviewPage.tsx",
+    "frontend/src/features/invoice/components/LineItemsEditor.tsx",
+    "frontend/src/features/invoice/components/LogoUploader.tsx",
+    "frontend/src/features/invoice/components/TotalsPanel.tsx",
+    "frontend/src/features/invoice/types.ts",
+    "frontend/src/features/invoice/utils/calculations.ts",
+    "frontend/src/features/invoice/utils/invoiceNumber.ts",
+    "frontend/src/features/invoice/utils/pdf.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

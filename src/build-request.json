@@ -1,0 +1,168 @@
+{
+  "kind": "build_request",
+  "title": "Free Invoice Generator (no email sending) with PDF download and local invoice history",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a modern, mobile-responsive Invoice Generator UI with a clean white-and-blue theme and a simple dashboard landing screen that prominently features a large “Create Invoice” button.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a professional web-based Invoice Generator SaaS tool.",
+          "The app should be clean, modern, and mobile responsive with a white and blue theme.",
+          "Simple Clean Dashboard",
+          "Large “Create Invoice” Button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "App has a dashboard/landing view with a clearly visible primary CTA to create an invoice.",
+        "Layout is responsive for mobile and desktop and uses a consistent white/blue visual system.",
+        "No login/subscription/paywall UI is present anywhere."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement an invoice creation workflow that captures: company details (name, logo upload, address, email, phone), client details (name, address, email), invoice number (auto-generated), invoice date, due date, currency selector (INR, USD), and multiple line items (item name, quantity, price).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Add Company Name, Logo, Address, Email, Phone",
+          "Add Client Name, Address, Email",
+          "Auto Generate Invoice Number",
+          "Invoice Date & Due Date",
+          "Add Multiple Items (Item Name, Quantity, Price)",
+          "Currency Selector (INR, USD)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can add/edit company and client fields and upload a company logo.",
+        "Invoice number is auto-generated for new invoices (no manual entry required by default).",
+        "User can add/remove multiple line items and edit name/quantity/price for each.",
+        "User can choose currency between INR and USD and the choice is reflected in displayed amounts."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Calculate and display invoice totals in real time: subtotal from line items, configurable tax percentage, computed tax amount, and final total.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Automatic Subtotal, Tax %, and Total Calculation"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Subtotal updates immediately when line items change.",
+        "Tax % is user-editable and total updates immediately when tax % changes.",
+        "Total = subtotal + tax amount and is shown with the selected currency."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Provide an invoice preview screen (or modal/page) that shows the final invoice layout before download, including company logo, company/client details, dates, invoice number, line items, and totals.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Preview Invoice Before Download"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can open a preview that matches what will be exported to PDF.",
+        "Preview includes all entered fields and correctly formatted totals and currency."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Enable generating and downloading the invoice as a PDF entirely on the client (no server-side email sending), with reasonable print-ready formatting.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-3",
+          "msg-4",
+          "msg-5"
+        ],
+        "quotes": [
+          "Download Invoice as PDF",
+          "Send Invoice PDF directly to Client Email",
+          "Email મોકલ્યા વગર જનરેટ કરો",
+          "2 ok બનાવો"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can download a PDF of the currently previewed invoice.",
+        "PDF includes company logo (if provided), invoice metadata, line items, and totals.",
+        "No UI or backend endpoint attempts to send email from the app."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement a local invoice history (no login): save generated invoices locally in the browser and show them in the dashboard with basic actions (view/preview, duplicate, delete).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Save Previous Invoices"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After creating an invoice, it can be saved and later appears in an invoice list on the dashboard.",
+        "User can open an existing invoice to preview/download again.",
+        "User can duplicate an invoice to create a new one with a new auto-generated invoice number.",
+        "User can delete an invoice from local history."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Make the app fast and minimal: avoid unnecessary network calls, keep all invoice creation functional without authentication, and ensure all user-facing copy is in English.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-6"
+        ],
+        "quotes": [
+          "Fast Loading",
+          "Minimal Design",
+          "Users should be able to create invoices without login or subscription.",
+          "Use English for any user-facing text in the build request."
+        ]
+      },
+      "acceptanceCriteria": [
+        "All core features work without authentication.",
+        "App remains usable when offline after initial load (as much as the browser allows for a SPA) and does not depend on backend calls for invoice creation/storage.",
+        "All visible UI text is English."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not implement any in-app email sending (feature is disabled).",
+    "Do not add any subscription, payment, or paywall system.",
+    "Do not edit files under frontend/immutablePaths (compose UI components instead).",
+    "Keep backend as a single Motoko actor if any backend changes are added; do not introduce additional services."
+  ],
+  "nonGoals": [
+    "Internet Identity login or user accounts.",
+    "Server-side storage of invoices across devices.",
+    "Multiple invoice templates and dark mode (optional items are out of scope unless requested next).",
+    "Any integration with external email providers or messaging apps."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
